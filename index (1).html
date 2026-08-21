@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ranu tarde | soft objects for slow living</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        butter: '#F6EFE6', cocoa: '#B5967D', dusty: '#D8B7AE',
+                        ginger: '#7B5E4A', lake: '#AEB19A', cream: '#FFFDF9',
+                        darkgreen: '#2D4A41'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'wave-slide': 'wave 15s linear infinite',
+                        'float-1': 'float1 5s ease-in-out infinite',
+                        'float-2': 'float2 7s ease-in-out infinite',
+                        'float-3': 'float1 8s ease-in-out infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        wave: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
+                        marquee: { '0%': { transform: 'translateX(0%)' }, '100%': { transform: 'translateX(-100%)' } },
+                        float1: { '0%, 100%': { transform: 'translateY(0) rotate(-5deg)' }, '50%': { transform: 'translateY(-20px) rotate(5deg)' } },
+                        float2: { '0%, 100%': { transform: 'translateY(0) rotate(8deg)' }, '50%': { transform: 'translateY(-15px) rotate(-8deg)' } }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .custom-wave-container { position: absolute; bottom: -1px; left: 0; width: 100%; overflow: hidden; line-height: 0; }
+        .custom-wave-slider { width: 200%; display: flex; }
+        .custom-wave-slider svg { width: 50%; height: 60px; display: block; }
+        @media (min-width: 768px) { .custom-wave-slider svg { height: 100px; } }
+        
+        .custom-wave-top-container { position: absolute; top: -1px; left: 0; width: 100%; overflow: hidden; line-height: 0; transform: rotate(180deg); }
+        .custom-wave-top-slider { width: 200%; display: flex; }
+        .custom-wave-top-slider svg { width: 50%; height: 60px; display: block; }
+        @media (min-width: 768px) { .custom-wave-top-slider svg { height: 100px; } }
+    </style>
+</head>
+<body class="bg-butter text-ginger font-sans antialiased overflow-x-hidden">
+
+    <!-- Announcement Bar -->
+    <div class="bg-cocoa text-butter text-center py-2 text-xs font-medium tracking-wide relative z-50">
+        Pesanan sebelum pukul 15.00 WIB dikirim pada hari yang sama ✿
+    </div>
+
+    <!-- Header -->
+    <header class="absolute top-10 left-0 w-full z-50 text-butter">
+        <div class="max-w-[1400px] mx-auto px-8 md:px-12 flex justify-between items-center">
+            
+            <!-- Left: Menu (Flex-1) -->
+            <div class="hidden md:flex flex-1 items-center space-x-8">
+                <!-- Products Dropdown -->
+                <div class="relative group cursor-pointer py-4">
+                    <a class="text-sm font-semibold hover:text-dusty transition-colors">Products +</a>
+                    <div class="absolute left-0 mt-3 w-48 bg-butter text-ginger rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden border border-cocoa/10">
+                        <a href="#pouches" class="block px-5 py-3 text-sm hover:bg-cocoa/10 font-medium">Pouches</a>
+                        <a href="#charms" class="block px-5 py-3 text-sm hover:bg-cocoa/10 font-medium">Charms</a>
+                    </div>
+                </div>
+                
+                <!-- Collections Dropdown -->
+                <div class="relative group cursor-pointer py-4">
+                    <a class="text-sm font-semibold hover:text-dusty transition-colors">Collections +</a>
+                    <div class="absolute left-0 mt-3 w-64 bg-butter text-ginger rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden border border-cocoa/10">
+                        <a href="#charms" class="block px-5 py-3 text-sm hover:bg-cocoa/10 font-medium">Flowers Collections</a>
+                        <a href="#pouches" class="block px-5 py-3 text-sm hover:bg-cocoa/10 font-medium">Warm Afternoon Collections</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button class="md:hidden flex-1 text-left"><i data-lucide="menu" class="w-6 h-6"></i></button>
+
+            <!-- Center: Logo (Flex-1) -->
+            <div class="flex-1 text-center">
+                <a href="#" class="font-serif text-4xl md:text-5xl font-bold italic tracking-tight drop-shadow-md">ranu tarde</a>
+            </div>
+
+            <!-- Right: Icons (Flex-1) -->
+            <div class="flex-1 flex justify-end items-center space-x-5 md:space-x-7">
+                <a href="#" title="Search"><i data-lucide="search" class="w-5 h-5 hover:text-dusty transition-colors drop-shadow-sm"></i></a>
+                <a href="#" title="Account" class="hidden md:block"><i data-lucide="user" class="w-5 h-5 hover:text-dusty transition-colors drop-shadow-sm"></i></a>
+                <a href="#" title="Wishlist" class="hidden md:block"><i data-lucide="heart" class="w-5 h-5 hover:text-dusty transition-colors drop-shadow-sm"></i></a>
+                <a href="https://wa.me/6281234567890" title="Cart" class="relative">
+                    <i data-lucide="shopping-cart" class="w-5 h-5 hover:text-dusty transition-colors drop-shadow-sm"></i>
+                    <span class="absolute -top-1.5 -right-2 bg-lake text-white text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full">2</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative w-full h-[90vh] bg-ginger flex items-center justify-center text-butter overflow-hidden pt-10">
+        <!-- Floating Cute Icons (Stickers) -->
+        <div class="absolute top-[22%] left-[15%] text-6xl md:text-7xl animate-float-1 opacity-90 drop-shadow-xl select-none pointer-events-none">🪴</div>
+        <div class="absolute bottom-[28%] left-[22%] text-6xl md:text-7xl animate-float-2 opacity-90 drop-shadow-xl select-none pointer-events-none" style="animation-delay: 1.2s;">📖</div>
+        <div class="absolute top-[28%] right-[18%] text-7xl md:text-[6rem] animate-float-3 opacity-90 drop-shadow-xl select-none pointer-events-none" style="animation-delay: 2.5s;">🐈</div>
+        <div class="absolute bottom-[35%] right-[25%] text-6xl md:text-7xl animate-float-1 opacity-90 drop-shadow-xl select-none pointer-events-none" style="animation-delay: 0.7s;">🧋</div>
+        <div class="absolute top-[18%] right-[42%] text-5xl md:text-6xl animate-float-2 opacity-90 drop-shadow-xl select-none pointer-events-none" style="animation-delay: 1.8s;">🕯️</div>
+        <div class="absolute bottom-[20%] left-[45%] text-6xl md:text-7xl animate-float-3 opacity-90 drop-shadow-xl select-none pointer-events-none" style="animation-delay: 0.3s;">🌿</div>
+
+        <!-- Text Content -->
+        <div class="relative z-10 text-center px-4 flex flex-col items-center">
+            <h1 class="font-serif text-5xl md:text-[5.5rem] font-bold mb-4 tracking-tight drop-shadow-lg leading-none">Soft objects for<br>slow living</h1>
+            <p class="text-base md:text-lg font-medium mb-10 drop-shadow-md">Warm afternoons, made soft.</p>
+            <a href="#shop" class="bg-darkgreen text-butter px-8 py-4 rounded-full text-sm font-bold tracking-wide hover:-translate-y-1 hover:shadow-xl transition-all shadow-lg">
+                Shop the collection
+            </a>
+        </div>
+
+        <!-- ANIMATED Wavy Divider Bottom -->
+        <div class="custom-wave-container text-butter">
+            <div class="custom-wave-slider animate-wave-slide">
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="currentColor" d="M0,60 C320,120 420,0 720,60 C1020,120 1120,0 1440,60 L1440,120 L0,120 Z"></path></svg>
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="currentColor" d="M0,60 C320,120 420,0 720,60 C1020,120 1120,0 1440,60 L1440,120 L0,120 Z"></path></svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pouch Size Guide Section (New Feature from Base Memory) -->
+    <section class="py-24 px-6 max-w-7xl mx-auto border-b border-ginger/10">
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ginger mb-16 text-center">Find your perfect pouch size</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Mini -->
+            <div class="text-center group">
+                <div class="aspect-[4/3] rounded-[3rem] overflow-hidden mb-6 bg-[#EFE8DF] p-8 flex items-center justify-center relative shadow-sm border border-white">
+                    <img src="https://images.unsplash.com/photo-1628149454848-183427db9138?auto=format&fit=crop&q=80&w=400" class="h-3/4 object-contain group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <h3 class="font-serif text-3xl font-bold text-ginger mb-2">Mini</h3>
+                <p class="text-xs uppercase tracking-widest text-cocoa mb-3">13 x 9 x 5 cm</p>
+                <p class="text-sm font-medium text-ginger/70 px-4">Wadah esensial ringkas untuk lip care, earphone, kunci, dan kartu.</p>
+            </div>
+            <!-- Daily -->
+            <div class="text-center group">
+                <div class="aspect-[4/3] rounded-[3rem] overflow-hidden mb-6 bg-[#EFE8DF] p-8 flex items-center justify-center relative shadow-sm border border-white">
+                    <img src="https://images.unsplash.com/photo-1628149454848-183427db9138?auto=format&fit=crop&q=80&w=400" class="h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <h3 class="font-serif text-3xl font-bold text-ginger mb-2">Daily</h3>
+                <p class="text-xs uppercase tracking-widest text-cocoa mb-3">22 x 14 x 9 cm</p>
+                <p class="text-sm font-medium text-ginger/70 px-4">Pengatur harian untuk makeup, skincare, charger, dan notebook kecil.</p>
+            </div>
+            <!-- Large -->
+            <div class="text-center group">
+                <div class="aspect-[4/3] rounded-[3rem] overflow-hidden mb-6 bg-[#EFE8DF] p-8 flex items-center justify-center relative shadow-sm border border-white">
+                    <img src="https://images.unsplash.com/photo-1628149454848-183427db9138?auto=format&fit=crop&q=80&w=400" class="h-full scale-125 object-contain group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <h3 class="font-serif text-3xl font-bold text-ginger mb-2">Large</h3>
+                <p class="text-xs uppercase tracking-widest text-cocoa mb-3">28 x 19 x 10 cm</p>
+                <p class="text-sm font-medium text-ginger/70 px-4">Wadah berkapasitas besar untuk tablet, buku, dan perlengkapan travel.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charms Banner (Scrolling Flowers Collection) -->
+    <div class="bg-lake text-butter overflow-hidden py-4 border-y border-ginger/10 mt-10">
+        <div class="whitespace-nowrap flex inline-block animate-marquee text-xs uppercase tracking-[0.2em] font-medium">
+            <span class="mx-6">✿ THE KELUD: Midnight Blossom</span>
+            <span class="mx-6">✿ THE BROMO: Sunflower Bloom</span>
+            <span class="mx-6">✿ THE KUMBOLO: Soft Pink</span>
+            <span class="mx-6">✿ THE KAWI: Bluebell Bloom</span>
+            <span class="mx-6">✿ THE ARGOPURO: Camellia Bloom</span>
+            <span class="mx-6">✿ THE PANAE: Peach Blossom</span>
+        </div>
+    </div>
+
+    <!-- Main Products Section -->
+    <section id="shop" class="py-24 px-6 bg-[#EFE8DF] relative">
+        <div class="max-w-7xl mx-auto pt-4">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-ginger mb-12 text-center md:text-left">Shop your all-time favourites!</h2>
+            
+            <!-- Grid of Products -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <!-- Product 1 -->
+                <div class="bg-cream rounded-3xl p-4 md:p-5 relative group shadow-sm hover:shadow-xl transition-shadow duration-300">
+                    <button class="absolute top-4 right-4 z-10 text-ginger/50 hover:text-ginger"><i data-lucide="heart" class="w-5 h-5"></i></button>
+                    <div class="absolute top-4 left-4 z-10 bg-dusty text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Bestseller</div>
+                    <a href="https://wa.me/6281234567890" class="block">
+                        <div class="aspect-square rounded-2xl overflow-hidden bg-butter mb-4">
+                            <img src="https://images.unsplash.com/photo-1628149454848-183427db9138?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-ginger leading-tight mb-1">Dusty Pink Pouch</h4>
+                        <p class="text-xs text-ginger/70 mb-3 font-medium">Warm Afternoon Collection</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-sm font-bold text-ginger">Mini/Daily/Large</span>
+                            <div class="w-8 h-8 rounded-full border border-ginger/20 flex items-center justify-center text-ginger group-hover:bg-ginger group-hover:text-butter transition-colors"><i data-lucide="shopping-cart" class="w-3 h-3"></i></div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Product 2 -->
+                <div class="bg-cream rounded-3xl p-4 md:p-5 relative group shadow-sm hover:shadow-xl transition-shadow duration-300">
+                    <button class="absolute top-4 right-4 z-10 text-ginger/50 hover:text-ginger"><i data-lucide="heart" class="w-5 h-5"></i></button>
+                    <a href="https://wa.me/6281234567890" class="block">
+                        <div class="aspect-square rounded-2xl overflow-hidden bg-butter mb-4">
+                            <img src="https://images.unsplash.com/photo-1628149454848-183427db9138?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 sepia-[30%]">
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-ginger leading-tight mb-1">Gingerbread Pouch</h4>
+                        <p class="text-xs text-ginger/70 mb-3 font-medium">Warm Afternoon Collection</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-sm font-bold text-ginger">Mini/Daily/Large</span>
+                            <div class="w-8 h-8 rounded-full border border-ginger/20 flex items-center justify-center text-ginger group-hover:bg-ginger group-hover:text-butter transition-colors"><i data-lucide="shopping-cart" class="w-3 h-3"></i></div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Product 3 -->
+                <div class="bg-cream rounded-3xl p-4 md:p-5 relative group shadow-sm hover:shadow-xl transition-shadow duration-300">
+                    <button class="absolute top-4 right-4 z-10 text-ginger/50 hover:text-ginger"><i data-lucide="heart" class="w-5 h-5"></i></button>
+                    <a href="https://wa.me/6281234567890" class="block">
+                        <div class="aspect-square rounded-2xl overflow-hidden bg-butter mb-4">
+                            <img src="https://images.unsplash.com/photo-1628149454848-183427db9138?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 grayscale-[30%]">
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-ginger leading-tight mb-1">Lake Sage Pouch</h4>
+                        <p class="text-xs text-ginger/70 mb-3 font-medium">Warm Afternoon Collection</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-sm font-bold text-ginger">Mini/Daily/Large</span>
+                            <div class="w-8 h-8 rounded-full border border-ginger/20 flex items-center justify-center text-ginger group-hover:bg-ginger group-hover:text-butter transition-colors"><i data-lucide="shopping-cart" class="w-3 h-3"></i></div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Product 4 -->
+                <div id="charms" class="bg-cream rounded-3xl p-4 md:p-5 relative group shadow-sm hover:shadow-xl transition-shadow duration-300">
+                    <button class="absolute top-4 right-4 z-10 text-ginger/50 hover:text-ginger"><i data-lucide="heart" class="w-5 h-5"></i></button>
+                    <a href="https://wa.me/6281234567890" class="block">
+                        <div class="aspect-square rounded-2xl overflow-hidden bg-butter mb-4">
+                            <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-ginger leading-tight mb-1">The Bromo Charm</h4>
+                        <p class="text-xs text-ginger/70 mb-3 font-medium">Flowers Collection</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-sm font-bold text-ginger">~ Rp8.300</span>
+                            <div class="w-8 h-8 rounded-full border border-ginger/20 flex items-center justify-center text-ginger group-hover:bg-ginger group-hover:text-butter transition-colors"><i data-lucide="shopping-cart" class="w-3 h-3"></i></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ANIMATED Bottom Wave -->
+        <div class="custom-wave-container text-butter">
+            <div class="custom-wave-slider animate-wave-slide">
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="currentColor" d="M0,60 C320,120 420,0 720,60 C1020,120 1120,0 1440,60 L1440,120 L0,120 Z"></path></svg>
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="currentColor" d="M0,60 C320,120 420,0 720,60 C1020,120 1120,0 1440,60 L1440,120 L0,120 Z"></path></svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticker Pack Banner Section -->
+    <section class="py-20 px-6 max-w-7xl mx-auto text-center overflow-hidden">
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ginger mb-4">Cute Stickers Included!</h2>
+        <p class="text-ginger/80 font-medium mb-12 text-base md:text-lg max-w-2xl mx-auto">
+            Get our exclusive "Slow Living" sticker pack FREE with every pouch purchase.
+        </p>
+        <div class="max-w-4xl mx-auto rounded-[3rem] overflow-hidden shadow-xl border-8 border-white">
+            <img src="./stickerpack.jpg" alt="Ranu Tarde Sticker Pack" class="w-full h-auto object-cover">
+        </div>
+    </section>
+
+    <!-- Split Banner / Aesthetic Section -->
+    <section class="relative w-full h-[60vh] bg-cocoa flex items-center mt-10">
+        <div class="absolute inset-0 w-full h-full opacity-40 mix-blend-multiply">
+            <img src="https://images.unsplash.com/photo-1596431940989-601977e2315b?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover grayscale-[30%]">
+        </div>
+        
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 text-center">
+            <h2 class="font-serif text-5xl md:text-7xl font-bold text-butter mb-6 drop-shadow-md">Not sure which<br>bag to get?</h2>
+            <a href="https://wa.me/6281234567890" class="bg-butter text-cocoa px-8 py-3 rounded-full text-sm font-bold hover:scale-105 transition-transform shadow-lg inline-block">
+                Chat with us
+            </a>
+        </div>
+        <!-- Wavy divider on top of the banner -->
+        <div class="custom-wave-top-container text-butter">
+            <div class="custom-wave-top-slider animate-wave-slide">
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="currentColor" d="M0,60 C320,120 420,0 720,60 C1020,120 1120,0 1440,60 L1440,120 L0,120 Z"></path></svg>
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="currentColor" d="M0,60 C320,120 420,0 720,60 C1020,120 1120,0 1440,60 L1440,120 L0,120 Z"></path></svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loved by all (Reviews) -->
+    <section class="py-24 px-6 max-w-7xl mx-auto text-center border-b border-ginger/10">
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-ginger mb-4">Loved by all</h2>
+        <p class="text-cocoa text-xl tracking-widest mb-12">★★★★★ <span class="text-sm font-medium ml-2">Over 1,000+ happy customers</span></p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-cocoa/10">
+                <p class="text-cocoa text-lg tracking-widest mb-4">★★★★★</p>
+                <p class="font-serif text-xl font-bold text-ginger mb-2">"Pouch ternyaman!"</p>
+                <p class="text-sm text-ginger/70 font-medium mb-4">Kainnya empuk banget dan jahitannya super rapi. Lake sage is exactly the color I wanted.</p>
+                <p class="text-xs font-bold text-ginger uppercase tracking-wider">Amanda S.</p>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-cocoa/10">
+                <p class="text-cocoa text-lg tracking-widest mb-4">★★★★★</p>
+                <p class="font-serif text-xl font-bold text-ginger mb-2">"Sangat aesthetic"</p>
+                <p class="text-sm text-ginger/70 font-medium mb-4">Suka banget sama konsep slow living-nya. Beli ukuran Large muat banyak buat travel!</p>
+                <p class="text-xs font-bold text-ginger uppercase tracking-wider">Nadia K.</p>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-cocoa/10">
+                <p class="text-cocoa text-lg tracking-widest mb-4">★★★★★</p>
+                <p class="font-serif text-xl font-bold text-ginger mb-2">"Bagus buat kado"</p>
+                <p class="text-sm text-ginger/70 font-medium mb-4">Aku kasih the Bromo charm ke temenku dan dia suka banget. Emang se-gemes itu!</p>
+                <p class="text-xs font-bold text-ginger uppercase tracking-wider">Fitri R.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Values 3 Boxes -->
+    <section class="py-16 px-6 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-[#EFE8DF] p-6 rounded-[2rem] text-center flex flex-col items-center">
+                <div class="w-12 h-12 bg-butter rounded-full flex items-center justify-center mb-4 text-ginger"><i data-lucide="scissors" class="w-6 h-6"></i></div>
+                <h4 class="font-bold text-ginger text-sm uppercase tracking-wider mb-2">Handmade with care</h4>
+                <p class="text-xs text-ginger/70 font-medium">Craft visible in every intentional stitch made in Indonesia.</p>
+            </div>
+            <div class="bg-[#EFE8DF] p-6 rounded-[2rem] text-center flex flex-col items-center">
+                <div class="w-12 h-12 bg-butter rounded-full flex items-center justify-center mb-4 text-ginger"><i data-lucide="feather" class="w-6 h-6"></i></div>
+                <h4 class="font-bold text-ginger text-sm uppercase tracking-wider mb-2">Softness in routines</h4>
+                <p class="text-xs text-ginger/70 font-medium">Objects that feel soft and carry everyday needs gently.</p>
+            </div>
+            <div class="bg-[#EFE8DF] p-6 rounded-[2rem] text-center flex flex-col items-center">
+                <div class="w-12 h-12 bg-butter rounded-full flex items-center justify-center mb-4 text-ginger"><i data-lucide="mountain" class="w-6 h-6"></i></div>
+                <h4 class="font-bold text-ginger text-sm uppercase tracking-wider mb-2">Inspired by East Java</h4>
+                <p class="text-xs text-ginger/70 font-medium">Rooted in the landscape, lakes, and light of home.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Massive Good Totes Style Footer -->
+    <footer class="bg-darkgreen text-butter pt-24 pb-12 px-6 relative">
+        <!-- Top Wave -->
+        <div class="custom-wave-top-container text-darkgreen">
+            <div class="custom-wave-top-slider animate-wave-slide">
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="currentColor" d="M0,60 C320,120 420,0 720,60 C1020,120 1120,0 1440,60 L1440,120 L0,120 Z"></path></svg>
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="currentColor" d="M0,60 C320,120 420,0 720,60 C1020,120 1120,0 1440,60 L1440,120 L0,120 Z"></path></svg>
+            </div>
+        </div>
+
+        <div class="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 lg:gap-8 pt-8">
+            <!-- Col 1: Brand & Socials -->
+            <div class="md:pr-8">
+                <a href="#" class="font-serif text-5xl font-bold italic tracking-tight text-butter block mb-6">ranu tarde</a>
+                <p class="text-sm font-medium text-butter/80 mb-6">Warm afternoons, made soft.</p>
+                <div class="flex space-x-4 mb-6">
+                    <a href="https://instagram.com/ranutarde" class="w-10 h-10 rounded-full border border-butter/30 flex items-center justify-center hover:bg-butter hover:text-darkgreen transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="https://tiktok.com/@ranutarde" class="w-10 h-10 rounded-full border border-butter/30 flex items-center justify-center hover:bg-butter hover:text-darkgreen transition-colors">
+                        <!-- Custom Tiktok SVG since lucide doesn't have it natively -->
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    </a>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-xs font-bold uppercase tracking-wider text-butter/50 mb-2">Available On</p>
+                    <a href="https://shopee.co.id/ranutarde" class="text-sm font-medium text-butter/90 hover:text-white block">Shopee</a>
+                    <a href="https://tokopedia.com/ranu-tarde" class="text-sm font-medium text-butter/90 hover:text-white block">Tokopedia</a>
+                </div>
+            </div>
+
+            <!-- Col 2: Shop & Collections -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-widest mb-6">Shop</h4>
+                <ul class="space-y-4 text-sm font-medium text-butter/80">
+                    <li><a href="#" class="hover:text-white transition-colors">Warm Afternoon Collection</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Flowers Charms</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Mini Pouches</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Daily Pouches</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Large Pouches</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Customer Care & Info -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-widest mb-6">Info & Care</h4>
+                <ul class="space-y-4 text-sm font-medium text-butter/80">
+                    <li class="group cursor-default relative">
+                        <span class="hover:text-white transition-colors">Operational Hours</span>
+                        <div class="text-xs text-butter/60 mt-1">Senin – Jumat<br>(09.00 – 16.00 WIB)</div>
+                    </li>
+                    <li class="group cursor-default relative mt-4">
+                        <span class="hover:text-white transition-colors">Care Instructions</span>
+                        <div class="text-xs text-butter/60 mt-1">Cuci tangan, air dingin, jangan diperas.</div>
+                    </li>
+                    <li class="group cursor-default relative mt-4">
+                        <span class="hover:text-white transition-colors">Store Policies</span>
+                        <div class="text-xs text-butter/60 mt-1">Komplain max 1x24 jam wajib video unboxing utuh.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Newsletter -->
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-widest mb-6">Stay in the loop</h4>
+                <p class="text-sm font-medium text-butter/80 mb-6">Your new everyday pouch – chat with us via WhatsApp for special prices & early access.</p>
+                <form class="flex flex-col gap-3">
+                    <input type="email" placeholder="Email address" class="bg-transparent border border-butter/30 rounded-full px-5 py-3 text-sm text-butter placeholder-butter/50 focus:outline-none focus:border-butter">
+                    <button type="button" class="bg-butter text-darkgreen font-bold rounded-full px-5 py-3 text-sm hover:bg-opacity-90 transition-colors uppercase tracking-widest">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Copyright Bottom -->
+        <div class="max-w-[1400px] mx-auto mt-20 pt-8 border-t border-butter/20 flex flex-col md:flex-row justify-between items-center text-xs font-medium text-butter/50">
+            <p>&copy; 2026 Ranu Tarde. All rights reserved.</p>
+            <p class="mt-4 md:mt-0 flex gap-4">
+                <a href="#" class="hover:text-butter transition-colors">Terms of Service</a>
+                <a href="#" class="hover:text-butter transition-colors">Privacy Policy</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
